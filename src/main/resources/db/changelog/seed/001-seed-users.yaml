@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-seed-users
+      author: admin
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: John
+              - column:
+                  name: last_name
+                  value: Doe
+              - column:
+                  name: email
+                  value: john.doe@example.com
+              - column:
+                  name: phone
+                  value: "+1234567890"
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: Jane
+              - column:
+                  name: last_name
+                  value: Smith
+              - column:
+                  name: email
+                  value: jane.smith@example.com
+              - column:
+                  name: phone
+                  value: "+0987654321"
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: first_name
+                  value: Bob
+              - column:
+                  name: last_name
+                  value: Wilson
+              - column:
+                  name: email
+                  value: bob.wilson@example.com
+              - column:
+                  name: phone
+                  value: "+1122334455"
+              - column:
+                  name: active
+                  valueBoolean: false

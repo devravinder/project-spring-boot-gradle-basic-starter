@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8082}
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/app;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+#      defer-datasource-initialization: true  // disable if migrations are used, else circular dependency error
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console # /api/h2-console
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+management:
+#  url: /api/actuator
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  info:
+#    url: /api/actuator/info
+    git:
+      mode: full
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui # default  # /api/swggaer-ui
+  api-docs:
+    path: /v3/api-docs # default # /api/v3/api-docs
+
+app:
+  developer-name: "Ravinder Reddy"
+  version: "1.0.0"

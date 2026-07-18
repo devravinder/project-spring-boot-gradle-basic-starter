@@ -1,0 +1,50 @@
+[versions]
+spring-boot = "4.1.0"
+#spring-boot = "3.5.10"
+dependency-management = "1.1.7"
+spotless = "8.2.1"
+git-properties = "2.5.7"
+ben-manes-versions = "0.53.0"
+jacoco = "0.8.12"
+githook = "2.1.20" # used in settings.gradle.kts (local JAR)
+mapstruct = "1.6.3"
+lombok-mapstruct-binding = "0.2.0"
+openapi = "3.0.3"
+
+
+[plugins]
+# Note: for plugin we should not mention artificat
+  # ( eg: correct: com.github.ben-manes.versions wrong: com.github.ben-manes.versions:com.github.ben-manes.versions.gradle.plugin   )
+
+spring-boot= { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management= { id = "io.spring.dependency-management", version.ref = "dependency-management" }
+spotless= { id = "com.diffplug.spotless", version.ref = "spotless" }
+git-properties = { id = "com.gorylenko.gradle-git-properties", version.ref = "git-properties"}
+ben-manes-versions = { id = "com.github.ben-manes.versions", version.ref = "ben-manes-versions" }
+jacoco = { id = "jacoco" }
+
+[libraries]
+#spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-openapi  = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "openapi" }
+spring-boot-starter-data-jpa-test = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test" }
+
+# Database
+h2 = { module = "com.h2database:h2" }
+h2console = { module = "org.springframework.boot:spring-boot-h2console" }
+#liquibase = { module = "org.liquibase:liquibase-core" }
+liquibase-starter = { module = "org.springframework.boot:spring-boot-starter-liquibase" }
+
+# Utilities
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
+lombok = { module = "org.projectlombok:lombok" }
+lombok-mapstruct-binding = {module = "org.projectlombok:lombok-mapstruct-binding", version.ref="lombok-mapstruct-binding" }
+
